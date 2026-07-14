@@ -1,0 +1,809 @@
+/* ==========================================================================
+   1. Architecture Reset & Root Variables
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+:root {
+  --primary-color: #4a3728; /* Coffee Brown */
+  --accent-color: #d4a373; /* Warm Caramel */
+  --light-bg: #fdfaf6; /* Creamy White */
+  --dark-text: #2b2520;
+}
+
+body {
+  background-color: var(--light-bg);
+  color: var(--dark-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Navigation Menu Header
+   ========================================================================== */
+header {
+  background-color: white;
+  padding: 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--accent-color);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+nav a {
+  text-decoration: none;
+  color: var(--dark-text);
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--accent-color);
+}
+
+.nav-auth-btn, .submit-btn { background: #4a3728; color: #fff; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; }
+
+.nav-auth-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.user-status { display: none; background: #e6dfd9; padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: bold;color: #4a3728; }
+
+      .cart-icon-btn { background: none; border: none; font-size: 20px; cursor: pointer; position: relative; }
+      .cart-count { position: absolute; top: -10px; right: -10px; background: #c08261; color: white; border-radius: 50%; padding: 2px 6px; font-size: 11px; font-weight: bold; }
+      
+.menu-active{
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   3. Hero Banner Showcase
+   ========================================================================== */
+.hero {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200")
+      no-repeat center center/cover;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 0 20px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: white;
+  padding: 12px 30px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background-color: #c29263;
+}
+
+/* ==========================================================================
+   4. Features Section
+   ========================================================================== */
+.features {
+  max-width: 1100px;
+  margin: 80px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  text-align: center;
+}
+
+.feature-card {
+  background: white;
+  padding: 40px 20px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+}
+
+.feature-card h3 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+/* ==========================================================================
+   5. Dynamic Menu Inventory Cards
+   ========================================================================== */
+.menu-section {
+  max-width: 1100px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #777;
+  margin-bottom: 50px;
+  font-style: italic;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 30px;
+}
+
+@media (max-width: 500px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.menu-item {
+  background: white;
+  padding: 25px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  border-left: 4px solid var(--accent-color);
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menu-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.menu-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.menu-name {
+  font-size: 18px;
+  color: var(--dark-text);
+  font-weight: 600;
+}
+
+.menu-price {
+  font-size: 18px;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.menu-description {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.order-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.2s;
+}
+
+.order-btn:hover {
+  background-color: var(--accent-color);
+}
+
+/* ==========================================================================
+   6. About / Our Story Block
+   ========================================================================== */
+.about-section {
+  background-color: white;
+  padding: 80px 20px;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.about-content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-content h2 {
+  font-size: 32px;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: #555;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.about-image {
+  flex: 1;
+  min-width: 300px;
+  height: 400px;
+  background: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=600")
+    no-repeat center center/cover;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   7. Contact Information Layout & Form Inputs
+   ========================================================================== */
+.contact-section {
+  max-width: 1100px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.contact-container {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 300px;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 40px;
+  border-radius: 8px;
+}
+
+.contact-info h3 {
+  font-size: 24px;
+  margin-bottom: 25px;
+  color: var(--accent-color);
+}
+
+.info-block {
+  margin-bottom: 20px;
+}
+
+.info-block h4 {
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  color: var(--accent-color);
+}
+
+.info-block p {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.contact-form-wrapper {
+  flex: 1.5;
+  min-width: 300px;
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--dark-text);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 15px;
+  background-color: #fafafa;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  background-color: white;
+}
+
+.submit-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 100%;
+}
+
+.submit-btn:hover {
+  background-color: var(--dark-text);
+}
+
+/* ==========================================================================
+   8. Popup Windows Overlay (Authentication Portal)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background-color: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 30px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  position: relative;
+  transform: translateY(-20px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-box {
+  transform: translateY(0);
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #aaa;
+  transition: color 0.2s;
+}
+
+.close-modal:hover {
+  color: var(--dark-text);
+}
+
+.modal-tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #eee;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  padding-bottom: 10px;
+  cursor: pointer;
+  color: #aaa;
+  width: 50%;
+  transition: all 0.3s;
+}
+
+.tab-btn.active {
+  color: var(--primary-color);
+  border-bottom: 3px solid var(--accent-color);
+}
+
+.auth-form {
+  display: none;
+}
+
+.auth-form.active {
+  display: block;
+}
+
+.switch-text {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 20px;
+  color: #666;
+}
+
+.switch-text span {
+  color: var(--accent-color);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   9. Slid-out Shopping Drawer Interface
+   ========================================================================== */
+    /* Sidebar & Modal styles */
+    .cart-sidebar {
+      position: fixed;
+      right: -350px;
+      top: 0;
+      width: 300px;
+      height: 100%;
+      background: white;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: right 0.3s ease;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+    }
+
+    .close-cart,
+    .close-modal {
+      cursor: pointer;
+      font-size: 24px;
+      color: #999;
+    }
+
+    .cart-items-list {
+      flex-grow: 1;
+      overflow-y: auto;
+      margin: 20px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f9f9f9;
+    }
+
+    .cart-item-details h4 {
+      margin: 0 0 5px 0;
+      font-size: 15px;
+    }
+
+    .cart-footer {
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+
+/* ==========================================================================
+   10. Footer Blueprint
+   ========================================================================== */
+footer {
+  background-color: var(--primary-color);
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 80px;
+  font-size: 14px;
+}
+/* ==========================================================================
+   Modern Rich Footer Layout (Matches image_c0dec0.jpg)
+   ========================================================================== */
+.rich-footer {
+  background:
+    linear-gradient(rgba(43, 27, 16, 0.9), rgba(43, 27, 16, 0.9)),
+    url("https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200")
+      no-repeat center center/cover;
+  color: #eae6df;
+  padding: 60px 20px 20px 20px;
+  margin-top: 80px;
+  border-top: 4px solid var(--accent-color);
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.footer-column h3 {
+  color: #ffffff;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.footer-column p {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 15px;
+}
+
+/* Column 1 info details list */
+.footer-info-list {
+  list-style: none;
+}
+
+.footer-info-list li {
+  font-size: 14px;
+  margin-bottom: 12px;
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Column 2 social box squares */
+.social-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.social-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.social-box:hover {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* Column 3 hours headers formatting */
+.hours-block h4 {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+}
+
+.hours-block p {
+  margin-bottom: 0;
+  font-size: 14px;
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+/* Column 4 input combo pill */
+.newsletter-form {
+  display: flex;
+  width: 100%;
+  max-width: 280px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ffffff;
+  border-right: none;
+  background-color: #ffffff;
+  color: var(--dark-text);
+  font-size: 14px;
+  outline: none;
+}
+
+.newsletter-form button {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  border: 1px solid var(--accent-color);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.newsletter-form button:hover {
+  background-color: #c29263;
+  color: #ffffff;
+}
+
+/* Bottom Copyright Bar line */
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.user-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.user-status { 
+    background: #e6dfd9; 
+    padding: 8px 16px; 
+    border-radius: 20px; 
+    font-size: 14px; 
+    color: #4a3728; 
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.user-dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0; /* Aligns dropdown to the right edge of the button */
+    background-color: #fff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 200;
+    margin-top: 10px;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.user-dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.user-dropdown-content a:hover {
+    background-color: #fcf9f5;
+    color: #c08261;
+}
+
+/* Show the dropdown when hovering over the container */
+.user-dropdown:hover .user-dropdown-content {
+    display: block;
+}
+
+.user-dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 15px; 
+}
